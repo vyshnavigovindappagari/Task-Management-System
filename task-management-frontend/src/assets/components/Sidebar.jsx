@@ -7,9 +7,19 @@ import {
   ClipboardCheck,
   CalendarDays,
   Activity,
+  Columns3,
 } from "lucide-react";
 
 const Sidebar = () => {
+  const links = [
+    { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+    { to: "/tasks", label: "All Tasks", icon: ListTodo },
+    { to: "/add-task", label: "Add New Task", icon: PlusCircle },
+    { to: "/kanban", label: "Task Pipeline", icon: Columns3 },
+    { to: "/calendar", label: "Calendar", icon: CalendarDays },
+    { to: "/activity", label: "Activity History", icon: Activity },
+  ];
+
   return (
     <aside className="sidebar">
       <div className="sidebar-brand">
@@ -23,40 +33,18 @@ const Sidebar = () => {
         <p className="sidebar-label">WORKSPACE</p>
 
         <nav className="sidebar-nav">
-          <NavLink to="/dashboard" className={({ isActive }) =>
-            isActive ? "nav-link active" : "nav-link"
-          }>
-            <LayoutDashboard size={19} />
-            <span>Dashboard</span>
-          </NavLink>
-
-          <NavLink to="/tasks" className={({ isActive }) =>
-            isActive ? "nav-link active" : "nav-link"
-          }>
-            <ListTodo size={19} />
-            <span>All Tasks</span>
-          </NavLink>
-
-          <NavLink to="/add-task" className={({ isActive }) =>
-            isActive ? "nav-link active" : "nav-link"
-          }>
-            <PlusCircle size={19} />
-            <span>Add New Task</span>
-          </NavLink>
-
-          <NavLink to="/calendar" className={({ isActive }) =>
-            isActive ? "nav-link active" : "nav-link"
-          }>
-            <CalendarDays size={19} />
-            <span>Calendar</span>
-          </NavLink>
-
-          <NavLink to="/activity" className={({ isActive }) =>
-            isActive ? "nav-link active" : "nav-link"
-          }>
-            <Activity size={19} />
-            <span>Activity History</span>
-          </NavLink>
+          {links.map(({ to, label, icon: Icon }) => (
+            <NavLink
+              key={to}
+              to={to}
+              className={({ isActive }) =>
+                isActive ? "nav-link active" : "nav-link"
+              }
+            >
+              <Icon size={19} />
+              <span>{label}</span>
+            </NavLink>
+          ))}
         </nav>
       </div>
 

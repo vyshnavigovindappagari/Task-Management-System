@@ -16,6 +16,24 @@ const authService = {
     return response.data;
   },
 
+  verifyEmail: async (token) => {
+    const response = await api.post("/api/auth/verify-email", { token });
+    return response.data;
+  },
+
+  forgotPassword: async (email) => {
+    const response = await api.post("/api/auth/forgot-password", { email });
+    return response.data;
+  },
+
+  resetPassword: async (token, newPassword) => {
+    const response = await api.post("/api/auth/reset-password", {
+      token,
+      newPassword,
+    });
+    return response.data;
+  },
+
   logout: () => {
     localStorage.removeItem("token");
     localStorage.removeItem("username");

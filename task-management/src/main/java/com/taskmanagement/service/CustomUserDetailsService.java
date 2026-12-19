@@ -1,3 +1,4 @@
+
 package com.taskmanagement.service;
 
 import com.taskmanagement.entity.AppUser;
@@ -19,12 +20,16 @@ public class CustomUserDetailsService implements UserDetailsService {
     }
 
     @Override
-    public UserDetails loadUserByUsername(String username)
-            throws UsernameNotFoundException {
+    public UserDetails loadUserByUsername(String usernameOrEmail) {
 
-        AppUser appUser = userRepository.findByUsername(username)
+        AppUser appUser = userRepository
+                .findByUsernameOrEmail(
+                        usernameOrEmail,
+                        usernameOrEmail
+                )
                 .orElseThrow(() ->
-                        new UsernameNotFoundException("User not found"));
+                        new UsernameNotFoundException("User not found")
+                );
 
         return User.builder()
                 .username(appUser.getUsername())

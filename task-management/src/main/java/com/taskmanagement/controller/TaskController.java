@@ -57,4 +57,17 @@ public class TaskController {
         taskService.deleteTask(id, user.getUsername());
         return ResponseEntity.ok(Map.of("message", "Task deleted successfully"));
     }
+
+    @PostMapping("/{id}/duplicate")
+    public ResponseEntity<Task> duplicateTask(
+            @PathVariable Long id,
+            @AuthenticationPrincipal UserDetails user) {
+
+        Task duplicatedTask =
+                taskService.duplicateTask(id, user.getUsername());
+
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(duplicatedTask);
+    }
+
 }

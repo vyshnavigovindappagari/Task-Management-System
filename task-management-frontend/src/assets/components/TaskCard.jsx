@@ -1,108 +1,108 @@
 
+import { useNavigate } from "react-router-dom";
 import {
   CalendarDays,
-  Check,
   Pencil,
   Trash2,
-  AlertCircle,
-  Copy
+  Paperclip,
+  Copy,
+  CheckCircle,
 } from "lucide-react";
 
-import { useNavigate } from "react-router-dom";
-
-const TaskCard = ({ task, onDelete, onComplete, onDuplicate }) => {
+const TaskCard = ({
+  task,
+  onDelete,
+  onComplete,
+  onDuplicate,
+}) => {
   const navigate = useNavigate();
 
-  const status = (task.status || "PENDING").toUpperCase();
-  const priority = (task.priority || "MEDIUM").toUpperCase();
+  const handleEdit = () => {
+    navigate(`/edit-task/${task.id}`);
+  };
 
-  const overdue =
-    task.dueDate &&
-    task.dueDate < new Date().toISOString().slice(0, 10) &&
-    status !== "COMPLETED";
+  const handleAttachments = () => {
+    navigate(`/edit-task/${task.id}#attachments`);
+  };
+
+  const isCompleted = task.status === "COMPLETED";
 
   return (
-    <article className={`task-card ${overdue ? "task-overdue" : ""}`}>
+    <div className="task-card">
 
-      <div className="task-card-top">
+      <div className="task-card-header">
         <h3>{task.title}</h3>
 
         <span
-          className={`status-badge ${status.toLowerCase().replaceAll("_", "-")}`}
+          className={`status-badge ${(task.status || "PENDING").toLowerCase()}`}
         >
-          {status.replaceAll("_", " ")}
+          {(task.status || "PENDING").replaceAll("_", " ")}
         </span>
       </div>
 
-      <div className="task-badges">
-        <span className={`priority-badge ${priority.toLowerCase()}`}>
-          {priority} PRIORITY
-        </span>
-
-        {overdue && (
-          <span className="overdue-badge">
-            <AlertCircle size={12} />
-            OVERDUE
-          </span>
-        )}
+      <div className="task-card-description">
+        {task.description || "No description"}
       </div>
-
-      <p className="task-description">
-        {task.description || "No description provided"}
-      </p>
 
       <div className="task-card-footer">
 
-        <span className={`due-date ${overdue ? "overdue-text" : ""}`}>
+        <span>
           <CalendarDays size={15} />
           {task.dueDate || "No due date"}
         </span>
 
         <div className="task-actions">
 
-          {status !== "COMPLETED" && (
-            <>
-              <button
-                className="action-button complete-action"
-                onClick={() => onComplete(task.id)}
-                title="Mark completed"
-                aria-label="Mark completed"
-              >
-                <Check size={17} />
-              </button>
-
-              <button
-                className="action-button"
-                onClick={() => onDuplicate(task.id)}
-                title="Duplicate task"
-                aria-label="Duplicate task"
-              >
-                <Copy size={17} />
-              </button>
-            </>
-          )}
-
           <button
-            className="action-button edit-action"
-            onClick={() => navigate(`/edit-task/${task.id}`)}
-            title="Edit task"
-            aria-label="Edit task"
+            type="button"
+            onClick={handleAttachments}
+            title="Manage attachments"
+            aria-label="Manage attachments"
           >
-            <Pencil size={17} />
+            <Paperclip size={18} />
           </button>
 
           <button
-            className="action-button delete-action"
+            type="button"
+            onClick={() => onDuplicate(task.id)}
+            title="Duplicate task"
+            aria-label="Duplicate task"
+          >
+            <Copy size={18} />
+          </button>
+
+          {!isCompleted && (
+            <button
+              type="button"
+              onClick={() => onComplete(task.id)}
+              title="Mark as complete"
+              aria-label="Mark as complete"
+            >
+              <CheckCircle size={18} />
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={handleEdit}
+            title="Edit task"
+            aria-label="Edit task"
+          >
+            <Pencil size={18} />
+          </button>
+
+          <button
+            type="button"
             onClick={() => onDelete(task.id)}
             title="Delete task"
             aria-label="Delete task"
           >
-            <Trash2 size={17} />
+            <Trash2 size={18} />
           </button>
 
         </div>
       </div>
-    </article>
+    </div>
   );
 };
 

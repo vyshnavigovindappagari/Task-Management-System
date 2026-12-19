@@ -1,8 +1,10 @@
+
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 
 import TaskForm from "../components/TaskForm";
+import TaskAttachments from "../components/TaskAttachments";
 import taskService from "../services/taskService";
 
 const EditTask = () => {
@@ -38,7 +40,11 @@ const EditTask = () => {
 
       navigate("/tasks");
     } catch (err) {
-      setError(err.response?.data?.error || err.response?.data?.message || "Unable to update task. Please try again.");
+      setError(
+        err.response?.data?.error ||
+        err.response?.data?.message ||
+        "Unable to update task. Please try again."
+      );
     } finally {
       setSaving(false);
     }
@@ -49,7 +55,7 @@ const EditTask = () => {
       <div className="page-heading">
         <div>
           <h1>Edit Task</h1>
-          <p>Update your task details and status.</p>
+          <p>Update task details and manage attachments.</p>
         </div>
 
         <Link to="/tasks" className="back-link">
@@ -58,17 +64,29 @@ const EditTask = () => {
       </div>
 
       <div className="form-card">
-        {error && <div className="error-message">{error}</div>}
+        {error && (
+          <div className="error-message">{error}</div>
+        )}
 
         {loading ? (
-          <div className="loading-state">Loading task details...</div>
+          <div className="loading-state">
+            Loading task details...
+          </div>
         ) : task ? (
-          <TaskForm
-            initialData={task}
-            onSubmit={handleSubmit}
-            submitLabel="Update Task"
-            loading={saving}
-          />
+          <>
+            <TaskForm
+  initialData={task}
+  onSubmit={handleSubmit}
+  submitLabel="Update Task"
+  loading={saving}
+/>
+
+<div id="attachments">
+  <TaskAttachments taskId={id} />
+</div>
+
+            <TaskAttachments taskId={id} />
+          </>
         ) : null}
       </div>
     </div>

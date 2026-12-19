@@ -1,3 +1,4 @@
+
 package com.taskmanagement.repository;
 
 import com.taskmanagement.entity.AppUser;
@@ -9,5 +10,18 @@ public interface UserRepository extends JpaRepository<AppUser, Long> {
 
     Optional<AppUser> findByUsername(String username);
 
+    Optional<AppUser> findByEmail(String email);
+
+    Optional<AppUser> findByUsernameOrEmail(
+            String username,
+            String email
+    );
+
     boolean existsByUsername(String username);
+
+    boolean existsByEmail(String email);
+
+    Optional<AppUser> findByVerificationTokenHash(String tokenHash);
+
+    Optional<AppUser> findByResetTokenHash(String tokenHash);
 }

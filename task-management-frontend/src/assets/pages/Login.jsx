@@ -1,7 +1,14 @@
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ClipboardCheck } from "lucide-react";
+import {
+  ClipboardCheck,
+  Eye,
+  EyeOff,
+  Lock,
+  Mail,
+  ShieldCheck,
+} from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 
 const Login = () => {
@@ -9,22 +16,16 @@ const Login = () => {
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
-    username: "",
+    usernameOrEmail: "",
     password: "",
   });
 
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const handleSubmit = async (event) => {
+    event.preventDefault();
     setError("");
     setLoading(true);
 
@@ -33,7 +34,9 @@ const Login = () => {
       navigate("/dashboard");
     } catch (err) {
       setError(
-        err.response?.data?.message || "Invalid username or password"
+        err.response?.data?.error ||
+        err.response?.data?.message ||
+        "Invalid username/email or password"
       );
     } finally {
       setLoading(false);
@@ -41,50 +44,118 @@ const Login = () => {
   };
 
   return (
-    <div className="auth-container">
-      <form className="auth-card" onSubmit={handleSubmit}>
-        <div className="auth-brand">
-          <ClipboardCheck size={30} />
-          <span>TaskFlow</span>
+    <div className="auth-page">
+      <div className="auth-visual">
+        <div className="auth-visual-content">
+          <div className="auth-brand">
+            <ClipboardCheck size={30} />
+            <span>TaskFlow</span>
+          </div>
+
+          <div className="auth-visual-message">
+            <span className="auth-eyebrow">WELCOME BACK</span>
+            <h1>Your goals are waiting for you.</h1>
+            <p>
+              Sign in to continue organizing your tasks
+              and making progress.
+            </p>
+          </div>
+
+          <div className="auth-security-note">
+            <ShieldCheck size={20} />
+            <span>Secure JWT-powered sign in</span>
+          </div>
         </div>
+      </div>
 
-        <h1>Welcome back!</h1>
-        <p>Sign in to continue managing your tasks.</p>
+      <div className="auth-form-side">
+        <form className="auth-modern-card login-card" onSubmit={handleSubmit}>
+          <div className="auth-mobile-brand">
+            <ClipboardCheck size={26} />
+            TaskFlow
+          </div>
 
-        {error && <div className="error-message">{error}</div>}
+          <span className="auth-eyebrow">YOUR WORKSPACE</span>
+          <h2>Welcome back!</h2>
+          <p className="auth-description">
+            Enter your account details to continue.
+          </p>
 
-        <div className="form-group">
-          <label>Username</label>
-          <input
-            type="text"
-            name="username"
-            placeholder="Enter your username"
-            value={formData.username}
-            onChange={handleChange}
-            required
-          />
-        </div>
+          {error && <div className="error-message">{error}</div>}
 
-        <div className="form-group">
-          <label>Password</label>
-          <input
-            type="password"
-            name="password"
-            placeholder="Enter your password"
-            value={formData.password}
-            onChange={handleChange}
-            required
-          />
-        </div>
+          <div className="modern-field">
+            <label>Username or email</label>
+            <div className="modern-input-wrap">
+              <Mail size={18} />
+              <input
+                name="usernameOrEmail"
+                value={formData.usernameOrEmail}
+                onChange={(event) =>
+                  setFormData((previous) => ({
+                    ...previous,
+                    usernameOrEmail: event.target.value,
+                  }))
+                }
+                placeholder="Enter username or email"
+                autoComplete="username"
+                required
+              />
+            </div>
+          </div>
 
-        <button className="primary-button full-button" disabled={loading}>
-          {loading ? "Signing in..." : "Sign In"}
-        </button>
+          <div className="modern-field">
+            <div className="field-label-row">
+              <label>Password</label>
+              <Link to="/forgot-password">Forgot password?</Link>
+            </div>
 
-        <div className="auth-footer">
-          Don't have an account? <Link to="/register">Create account</Link>
-        </div>
-      </form>
+            <div className="modern-input-wrap">
+              <Lock size={18} />
+              <input
+                type={showPassword ? "text" : "password"}
+                name="password"
+                value={formData.password}
+                onChange={(event) =>
+                  setFormData((previous) => ({
+                    ...previous,
+                    password: event.target.value,
+                  }))
+                }
+                placeholder="Enter your password"
+                autoComplete="current-password"
+                required
+              />
+
+              <button
+                type="button"
+                className="password-toggle"
+                onClick={() => setShowPassword((value) => !value)}
+                aria-label="Toggle password visibility"
+              >
+                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+              </button>
+            </div>
+          </div>
+
+          <button
+            className="primary-button full-button auth-submit"
+            type="submit"
+            disabled={loading}
+          >
+            {loading ? "Signing in..." : "Sign In"}
+          </button>
+
+          <div className="auth-footer">
+            New to TaskFlow?{" "}
+            <Link to="/register">Create an account</Link>
+          </div>
+
+          <div className="auth-privacy-note">
+            <ShieldCheck size={15} />
+            Protected by JWT authentication
+          </div>
+        </form>
+      </div>
     </div>
   );
 };
