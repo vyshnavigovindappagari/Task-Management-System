@@ -28,6 +28,8 @@ const taskService = {
 
   deleteTask: async (id) =>
     (await api.delete(`/api/tasks/${id}`)).data,
+  duplicateTask: async (id) =>
+    (await api.post(`/api/tasks/${id}/duplicate`)).data,
 
   
 uploadAttachment: async (taskId, file) => {
